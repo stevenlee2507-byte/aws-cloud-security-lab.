@@ -31,7 +31,7 @@ I also started Phase 2 of my lab, which is detection. Phase 1 was locking the ac
 
 So I went to CloudTrail, clicked event history, and started clicking through events to see what my own activity from Phase 1 looked like. I also made a new folder in my repo called 02-detection so all of Phase 2 has its own spot.
 
-But unfortunately, somewhere I went wrong. I was trying to look at my own sign-in, but the event I opened was actually CreateLoginProfile instead of ConsoleLogin. I didn't notice at first because all the events kind of look the same when you're new to it. Once I realized it, I started using the lookup attributes filter and set it to Event name = ConsoleLogin instead of just scrolling, which is way faster and is how you'd actually search for something during an investigation. But even with the filter I couldn't find my logins.
+But unfortunately, somewhere I went wrong. I was trying to look at my own sign-in, but the event I opened was actually CreateLoginProfile instead of ConsoleLogin. I didn't notice at first because it has "Login" in the name, but it's just root creating the password for steven-admin, and its event source was iam.amazonaws.com instead of signin.amazonaws.com. Once I realized it, I started using the lookup attributes filter and set it to Event name = ConsoleLogin instead of just scrolling, which is way faster and is how you'd actually search during an investigation. But even with the filter, I could only find the ConsoleLogin for my root user and not for steven-admin. Tomorrow, I will tackle why this is.
 
 ![Event history](screenshots/s04-01-event-history.png)
 ![Wrong event](screenshots/s04-02-wrong-event.png)
